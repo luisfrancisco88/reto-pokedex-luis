@@ -1,0 +1,16 @@
+{
+  "name": "poke-mfe",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n detail,history,shell -c cyan,magenta,green \"npm run dev -w pokemon-detail\" \"npm run dev -w history\" \"npm run dev -w shell\"",
+    "build": "npm run build -w pokemon-detail && npm run build -w history && npm run build -w shell",
+    "test": "npm run test -w @poke/shared"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
